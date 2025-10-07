@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المحاسب جمعة محمد | خدمات محاسبة وضريبية متكاملة</title>
+    <!-- خطوط Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة AOS للرسوم المتحركة -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #4a7bc8;
+            --accent: #3a8d7c;
+            --accent-light: #5d9e7f;
+            --gold: #d4af37;
+            --light: #f8fafc;
+            --light-gray: #e2e8f0;
+            --dark: #1a202c;
+            --text: #2d3748;
+            --text-light: #718096;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-gold: linear-gradient(135deg, var(--gold) 0%, #f7ef8a 100%);
+            --gradient-light: linear-gradient(135deg, rgba(44, 90, 160, 0.05) 0%, rgba(74, 123, 200, 0.05) 100%);
+            --shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08);
+            --shadow-xl: 0 15px 35px rgba(0,0,0,0.12);
+            --transition: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الشريط العلوي */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--text);
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .header-scrolled {
+            padding: 12px 0;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            margin-left: 15px;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .logo:hover .logo-icon {
+            transform: scale(1.1);
+            color: var(--secondary);
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-right: 15px;
+            color: var(--primary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+        
+        .logo:hover .logo-text {
+            transform: translateY(-2px);
+        }
+        
+        .logo-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .contact-info {
+            text-align: left;
+        }
+        
+        .phone {
+            font-size: 1.4rem;
+            font-weight: 700;
+            direction: ltr;
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        
+        .phone:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        /* قسم المقدمة */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232c5aa0" opacity="0.03"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 120px;
+            text-align: center;
+            color: var(--text);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(44, 90, 160, 0.05);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.2;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* الأقسام الرئيسية */
+        .services-section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.3rem;
+            color: var(--primary);
+            display: inline-block;
+            padding: 0 25px;
+            background-color: var(--light);
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--light-gray), transparent);
+            z-index: 0;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 16px;
+            padding: 45px 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .service-card:hover::before {
+            opacity: 0.03;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .service-icon {
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--secondary);
+        }
+        
+        .service-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 22px;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            font-weight: 700;
+        }
+        
+        .service-list {
+            list-style-type: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .service-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+            position: relative;
+            padding-right: 28px;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .service-list li:before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            right: 0;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        /* قسم الإحصائيات */
+        .stats-section {
+            background: var(--gradient);
+            padding: 90px 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23ffffff" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            animation: backgroundMove 20s linear infinite;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* قسم المميزات */
+        .features-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            color: var(--secondary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-card p {
+            color: var(--text-light);
+        }
+        
+        /* قسم الشهادات */
+        .testimonials-section {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slider {
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .testimonial-content {
+            background: var(--light);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-content:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .testimonial-content::before {
+            content: """;
+            font-size: 5rem;
+            color: var(--primary);
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            opacity: 0.1;
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: var(--text);
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .testimonial-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* قسم الأسئلة الشائعة */
+        .faq-section {
+            padding: 100px 0;
+            background-color: #f8fafc;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+        
+        .faq-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            color: var(--text);
+        }
+        
+        .faq-question:hover {
+            background: rgba(44, 90, 160, 0.03);
+        }
+        
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+            color: var(--secondary);
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        /* قسم الاتصال */
+        .contact-section {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite linear;
+        }
+        
+        .contact-section h2 {
+            font-size: 2.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+        }
+        
+        .contact-section p {
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+            opacity: 0.9;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+        }
+        
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+        }
+        
+        .btn-call {
+            background-color: white;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn-facebook {
+            background-color: #1877F2;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .btn-facebook:hover {
+            background-color: #166FE5;
+            transform: translateY(-3px);
+        }
+        
+        /* التذييل */
+        footer {
+            background-color: white;
+            color: var(--text);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--gradient);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border: 2px solid white;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* الرسوم المتحركة */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.05); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes backgroundMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px rgba(44, 90, 160, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(44, 90, 160, 0.8);
+            }
+            100% {
+                box-shadow: 0 0 5px rgba(44, 90, 160, 0.5);
+            }
+        }
+        
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        .glow {
+            animation: glow 2s infinite;
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+            }
+            
+            .hero {
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons, .contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card, .feature-card {
+                padding: 35px 25px;
+            }
+            
+            .back-to-top {
+                left: 20px;
+                bottom: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div>
+                        <div class="logo-text">المحاسب جمعة محمد</div>
+                        <div class="logo-subtitle">محاسب مالي </div>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="#home">الرئيسية</a>
+                    <a href="#services">خدماتنا</a>
+                    <a href="#features">مميزاتنا</a>
+                    <a href="#testimonials">آراء العملاء</a>
+                    <a href="#faq">الأسئلة الشائعة</a>
+                    <a href="#contact">اتصل بنا</a>
+                </div>
+                <div class="contact-info">
+                    <div class="phone">0553754085</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم المقدمة -->
+    <section class="hero" id="home">
+        <div class="floating-elements" id="floatingElements"></div>
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1>المحاسب جمعة محمد | خدمات محاسبة وضريبية متكاملة</h1>
+                <p>نقدم حلولاً محاسبية وضريبية متكاملة تلبي احتياجات عملك، مع التركيز على الدقة والالتزام بالمواعيد النهائية واللوائح القانونية.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">استكشف خدماتنا</a>
+                    <a href="#contact" class="btn btn-secondary">اتصل بنا الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الخدمات الأساسية -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>خدمات المحاسبة الأساسية</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>المحاسبة المنتظمة</h3>
+                    <ul class="service-list">
+                        <li>مسك دفاتر محاسبة منظمة ومحدثة باستمرار</li>
+                        <li>إعداد تقارير مالية دورية (شهرية، ربع سنوية، سنوية)</li>
+                        <li>تنظيم الحسابات وضبط المصروفات والإيرادات</li>
+                        <li>مراجعة الحسابات لضمان صحة البيانات المالية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إدارة الضرائب -->
+    <section class="services-section" style="background-color: #f8fafc;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>إدارة الضرائب والالتزام القانوني</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>الخدمات الضريبية</h3>
+                    <ul class="service-list">
+                        <li>تقديم الإقرارات الضريبية (القيمة المضافة، الزكاة، ضريبة الدخل)</li>
+                        <li>متابعة تحديثات اللوائح الضريبية والالتزام بها</li>
+                        <li>تقديم استشارات ضريبية لتقليل الالتزامات قانونياً</li>
+                        <li>التنسيق مع الجهات الحكومية لتسهيل الإجراءات</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الحلول المالية -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>الحلول المالية والاستشارات المتخصصة</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>الاستشارات المالية</h3>
+                    <ul class="service-list">
+                        <li>تحليل الأداء المالي وتقديم توصيات للتحسين</li>
+                        <li>تخطيط مالي واستشارات لتقليل التكاليف وزيادة الأرباح</li>
+                        <li>دعم اتخاذ القرارات المالية الاستراتيجية</li>
+                        <li>توفير حلول رقمية لأتمتة المحاسبة وتحسين الكفاءة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" data-count="500">0</div>
+                    <div class="stat-text">عميل راضٍ</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-text">سنة من الخبرة</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" data-count="99">0</div>
+                    <div class="stat-text">% دقة في العمل</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number" data-count="24">0</div>
+                    <div class="stat-text">ساعة دعم فني</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المميزات -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>لماذا تختارنا؟</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon"><i class="fas fa-award"></i></div>
+                    <h3>جودة واحترافية</h3>
+                    <p>نقدم خدمات محاسبية بجودة عالية واحترافية تلبي أعلى المعايير</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>التزام بالمواعيد</h3>
+                    <p>نلتزم بتسليم الأعمال في المواعيد المتفق عليها بدقة</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>دعم فني مستمر</h3>
+                    <p>نوفر دعمًا فنيًا مستمرًا لتلبية احتياجاتك في أي وقت</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>سرية وأمان</h3>
+                    <p>نضمن سرية وأمان بياناتك المالية والمعلومات الحساسة</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>حلول مبتكرة</h3>
+                    <p>نقدم حلولاً محاسبية مبتكرة تناسب احتياجات عملك</p>
+                </div>
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="600">
+                    <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                    <h3>أسعار تنافسية</h3>
+                    <p>نقدم خدماتنا بأسعار تنافسية تناسب ميزانيات مختلفة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>آراء عملائنا</h2>
+            </div>
+            <div class="testimonials-container" data-aos="fade-up">
+                <div class="testimonial-slider">
+                    <div class="testimonial-track" id="testimonialTrack">
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"المحاسب جمعة محمد يتمتع بخبرة واسعة في مجال المحاسبة والضرائب. قدم لي استشارات مالية قيمة ساعدتني في تطوير عملي وتجنب العديد من المشكلات الضريبية."</p>
+                                <p class="testimonial-author">- أحمد السيد (مدير شركة تجارية)</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"تعاملت مع العديد من المحاسبين، لكن المحاسب جمعة محمد يتميز بالدقة والالتزام بالمواعيد. أنصح الجميع بالتعامل معه للحصول على خدمات محاسبية متميزة."</p>
+                                <p class="testimonial-author">- محمد عبدالله (صاحب مؤسسة مقاولات)</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"المحاسب جمعة محمد ساعدني في تنظيم حسابات شركتي الناشئة وتقديم الإقرارات الضريبية بدقة وفي المواعيد المحددة. أشكرهم على الاحترافية والجودة في العمل."</p>
+                                <p class="testimonial-author">- سارة الخالد (مديرة شركة ناشئة)</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"أعتمد على المحاسب جمعة محمد في جميع أموري المالية والضريبية منذ أكثر من 5 سنوات. أجد دائمًا الدعم والاستشارات التي تحتاجها شركتي للنمو والاستمرار."</p>
+                                <p class="testimonial-author">- خالد الحربي (مالك مصنع)</p>
+                            </div>
+                        </div>
+                        <div class="testimonial-slide">
+                            <div class="testimonial-content">
+                                <p class="testimonial-text">"ما يميز المحاسب جمعة محمد هو السرعة في الاستجابة والدقة في العمل. لقد وفر علي الكثير من الوقت والجهد في التعامل مع الأمور المحاسبية المعقدة."</p>
+                                <p class="testimonial-author">- فاطمة العتيبي (مديرة متجر إلكتروني)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-nav" id="testimonialNav">
+                    <div class="testimonial-dot active" data-index="0"></div>
+                    <div class="testimonial-dot" data-index="1"></div>
+                    <div class="testimonial-dot" data-index="2"></div>
+                    <div class="testimonial-dot" data-index="3"></div>
+                    <div class="testimonial-dot" data-index="4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الأسئلة الشائعة -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>الأسئلة الشائعة</h2>
+            </div>
+            <div class="faq-container" data-aos="fade-up">
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">ما هي الخدمات المحاسبية التي تقدمونها؟</div>
+                    <div class="faq-answer">
+                        <p>نقدم مجموعة متكاملة من الخدمات المحاسبية تشمل: مسك الدفاتر المحاسبية، إعداد التقارير المالية، إدارة الضرائب، المراجعة الداخلية، الاستشارات المالية، وإعداد الميزانيات والتقارير الضريبية.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">كم تتقاضون مقابل خدماتكم المحاسبية؟</div>
+                    <div class="faq-answer">
+                        <p>تختلف أسعار خدماتنا حسب حجم العمل وتعقيده، ونقدم عروض أسعار تنافسية تناسب احتياجاتك وميزانيتك. يرجى الاتصال بنا للحصول على عرض سعر مخصص.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">هل تقدمون خدمات للمؤسسات الصغيرة والناشئة؟</div>
+                    <div class="faq-answer">
+                        <p>نعم، نقدم خدمات محاسبية مخصصة للمؤسسات الصغيرة والناشئة بأسعار تنافسية، مع مراعاة احتياجاتها الخاصة ومساعدتها في النمو والاستمرار.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question">كيف يمكنني التواصل معكم في حالات الطوارئ؟</div>
+                    <div class="faq-answer">
+                        <p>نوفر دعمًا فنيًا على مدار الساعة عبر الهاتف والواتساب للتعامل مع الحالات الطارئة. يمكنك الاتصال بنا على الرقم 0553754085 في أي وقت.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="faq-question">هل تقدمون خدمات محاسبية عن بُعد؟</div>
+                    <div class="faq-answer">
+                        <p>نعم، نقدم خدمات محاسبية عن بُعد باستخدام أحدث التقنيات والتطبيقات المحاسبية، مما يضمن لك الحصول على خدمات متميزة أينما كنت.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الاتصال -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 data-aos="fade-up">هل تحتاج إلى مساعدة محاسبية؟</h2>
+            <p data-aos="fade-up" data-aos-delay="100">لا تتردد في التواصل معنا للحصول على استشارة مجانية أو لمعرفة المزيد عن خدماتنا</p>
+            <div class="contact-buttons" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://wa.me/966553754085" class="btn btn-whatsapp" target="_blank">
+                    <i class="fab fa-whatsapp"></i> واتساب
+                </a>
+                <a href="tel:0553754085" class="btn btn-call">
+                    <i class="fas fa-phone"></i> اتصل بنا
+                </a>
+                <a href="https://www.facebook.com/share/17CAsaPCaJ/?mibextid=wwXIfr" class="btn btn-facebook" target="_blank">
+                    <i class="fab fa-facebook"></i> فيسبوك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن المحاسب</h3>
+                    <p>المحاسب جمعة محمد يقدم خدمات محاسبية وضريبية متكاملة تلبي احتياجات العملاء بدقة واحترافية.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/17CAsaPCaJ/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://wa.me/966553754085" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> خدماتنا</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> مميزاتنا</a></li>
+                        <li><a href="#testimonials"><i class="fas fa-chevron-left"></i> آراء العملاء</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-left"></i> اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> المحاسبة المنتظمة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الخدمات الضريبية</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> الاستشارات المالية</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> إعداد التقارير</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> المراجعة الداخلية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:0553754085"><i class="fas fa-phone"></i> 0553754085</a></li>
+                        <li><a href="https://wa.me/966553754085" target="_blank"><i class="fab fa-whatsapp"></i> واتساب</a></li>
+                        <li><a href="https://www.facebook.com/share/17CAsaPCaJ/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook-f"></i> صفحتنا على فيسبوك</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                جميع الحقوق محفوظة &copy; 2023 | المحاسب جمعة محمد - محاسب مالي
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // تهيئة AOS للرسوم المتحركة
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // إنشاء العناصر العائمة في الخلفية
+        document.addEventListener('DOMContentLoaded', function() {
+            const floatingElements = document.getElementById('floatingElements');
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.classList.add('floating-element');
+                element.style.width = `${Math.random() * 100 + 20}px`;
+                element.style.height = element.style.width;
+                element.style.top = `${Math.random() * 100}%`;
+                element.style.right = `${Math.random() * 100}%`;
+                element.style.animationDelay = `${Math.random() * 15}s`;
+                floatingElements.appendChild(element);
+            }
+
+            // تأثير التمرير للشريط العلوي
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                const backToTop = document.getElementById('backToTop');
+                
+                if (window.scrollY > 100) {
+                    header.classList.add('header-scrolled');
+                    backToTop.classList.add('active');
+                } else {
+                    header.classList.remove('header-scrolled');
+                    backToTop.classList.remove('active');
+                }
+            });
+
+            // إضافة تأثير العد للإحصائيات
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const count = parseInt(target.getAttribute('data-count'));
+                        const duration = 2000; // مدة العد بالمللي ثانية
+                        const step = count / (duration / 16); // 60 إطار في الثانية
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= count) {
+                                current = count;
+                                clearInterval(timer);
+                            }
+                            target.textContent = Math.floor(current);
+                        }, 16);
+                        
+                        observer.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            statNumbers.forEach(stat => {
+                observer.observe(stat);
+            });
+
+            // إضافة وظيفة التمرير السلس للروابط
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // إصلاح زر العودة للأعلى
+            document.getElementById('backToTop').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // إصلاح مشكلة شريط آراء العملاء
+            const testimonialTrack = document.getElementById('testimonialTrack');
+            const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+            const testimonialDots = document.querySelectorAll('.testimonial-dot');
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // وظيفة لعرض شريحة معينة
+            function showSlide(index) {
+                // التأكد من أن الفهرس ضمن النطاق الصحيح
+                if (index < 0) {
+                    index = testimonialSlides.length - 1;
+                } else if (index >= testimonialSlides.length) {
+                    index = 0;
+                }
+                
+                // تحريك الشريط لعرض الشريحة المطلوبة
+                testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+                
+                // تحديث النقاط النشطة
+                testimonialDots.forEach(dot => dot.classList.remove('active'));
+                testimonialDots[index].classList.add('active');
+                
+                currentSlide = index;
+            }
+            
+            // إضافة مستمعي الأحداث للنقاط
+            testimonialDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    showSlide(index);
+                    startSlideInterval();
+                });
+            });
+            
+            // بدء التبديل التلقائي
+            function startSlideInterval() {
+                slideInterval = setInterval(() => {
+                    showSlide(currentSlide + 1);
+                }, 5000);
+            }
+            
+            // بدء التبديل التلقائي عند تحميل الصفحة
+            startSlideInterval();
+
+            // إضافة وظيفة للأسئلة الشائعة
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // إغلاق جميع العناصر الأخرى
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // تبديل العنصر الحالي
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
